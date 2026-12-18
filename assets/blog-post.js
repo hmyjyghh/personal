@@ -194,6 +194,13 @@
 
     /* 图片：懒加载 + 点击放大；旧站有十几张图从未提交，缺图时给一行说明 */
     root.querySelectorAll("img").forEach((img) => {
+      // Markdown 里的图片是绝对路径 `/assets/...`。站点部署在 GitHub Pages
+      // 项目页（子路径 /personal/）时，前导 `/` 会指向域名根导致 404。
+      // 这里把站内绝对路径改回相对当前页面（站点根）解析。
+      const src = img.getAttribute("src") || "";
+      if (/^\/assets\//i.test(src) || /^\/content\//i.test(src)) {
+        img.src = src.replace(/^\/+/, "");
+      }
       img.loading = "lazy";
       img.decoding = "async";
       img.addEventListener("click", () => openLightbox(img));
