@@ -33,6 +33,11 @@
     return parts.length === 3 ? `${parts[0]}.${parts[1]}.${parts[2]}` : String(value || "");
   };
 
+  // data/posts.js 里的 file 是绝对路径 `/content/posts/...`。站点若部署在
+  // GitHub Pages 项目页（子路径，如 /personal/），前导 `/` 会指向域名根导致 404。
+  // 去掉前导 `/`，让它相对当前页面（站点根）解析，根路径与子路径部署都能用。
+  const resolvePath = (value) => String(value || "").replace(/^\/+/, "");
+
   if (!body) return;
 
   if (!post) {
@@ -57,7 +62,7 @@
     .map((tag) => `<a href="index.html?tag=${encodeURIComponent(tag)}">#${escapeHtml(tag)}</a>`)
     .join("");
   const source = document.querySelector("[data-meta-source]");
-  source.href = post.file;
+  source.href = resolvePath(post.file);
   source.textContent = `content/posts/${post.id}.md`;
 
   /* ------------------------------------------------------- Markdown 预处理 */
@@ -394,7 +399,7 @@
 
   body.innerHTML = '<p class="post-loading">正在载入 Markdown…</p>';
 
-  fetch(post.file, { cache: "no-store" })
+  fetch(resolvePath(post.file), { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.text();

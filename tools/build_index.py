@@ -428,7 +428,7 @@ def build_posts() -> list[dict[str, object]]:
                 "words": words,
                 "minutes": max(1, round(words / 400)),
                 "updated": str(updated),
-                "file": f"/content/posts/{relative}",
+                "file": f"content/posts/{relative}",
                 "tags": detect_tags(f"{title} {excerpt}"),
                 "pinned": identifier in PINNED,
                 "pinNote": PINNED.get(identifier, ""),
