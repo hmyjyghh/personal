@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="寒梦的大模型应用开发学习笔记">
+  <title>笔记 · 寒梦 — Build in Public</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/vendor/hl-dark.css" id="hl-dark">
+  <link rel="stylesheet" href="assets/vendor/hl-light.css" id="hl-light" media="not all">
+  <link rel="stylesheet" href="assets/blog.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const savedTheme = localStorage.getItem('hmblog-theme');
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    } catch (_) {}
+  </script>
+</head>
+<body class="post-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <canvas id="research-field" aria-hidden="true"></canvas>
+  <div class="pointer-glow" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" data-header>
+    <nav class="nav-shell" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand-mark">HM</span>
+        <span class="brand-copy"><strong>寒梦</strong><small>Build in Public</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span><span class="sr-only">打开菜单</span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#projects">在研项目</a>
+        <a href="index.html#notes">笔记库</a>
+        <a href="index.html#writing">长文</a>
+        <a href="index.html#signals">动态</a>
+        <a href="index.html#about">关于我</a>
+        <a class="nav-external" href="https://github.com/hmyjyghh" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换主题">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post-shell">
+      <div class="post-topline reveal is-visible">
+        <a class="post-back" href="index.html#notes">← 返回笔记库</a>
+        <p class="post-breadcrumb" data-breadcrumb>笔记</p>
+      </div>
+
+      <header class="post-header reveal is-visible">
+        <p class="eyebrow" id="post-eyebrow"><span class="status-dot" aria-hidden="true"></span> <span data-meta-category>—</span></p>
+        <h1 id="post-title">正在加载笔记…</h1>
+        <div class="post-stats">
+          <span data-meta-updated>—</span>
+          <span data-meta-words>—</span>
+          <span data-meta-minutes>—</span>
+          <span class="post-tags" data-meta-tags></span>
+        </div>
+      </header>
+
+      <div class="post-layout">
+        <aside class="post-toc" aria-label="本文目录" data-toc hidden>
+          <div class="post-toc-inner">
+            <p class="post-toc-title">本文目录</p>
+            <nav><ol class="post-toc-list" data-toc-list></ol></nav>
+            <div class="post-toc-progress"><span data-toc-marker></span></div>
+          </div>
+        </aside>
+
+        <div class="post-body" data-post-body>
+          <p class="post-loading">如果长时间停留在这里，请确认已通过 <code>python -m http.server 8000</code> 启动，并在地址后加上 <code>?id=modelstudy/rag</code>。</p>
+        </div>
+      </div>
+
+      <nav class="post-nav" data-post-nav aria-label="相邻笔记"></nav>
+
+      <div class="post-foot">
+        <p>本篇 Markdown 源文件：<a data-meta-source href="#" target="_blank" rel="noreferrer">content/posts/…</a></p>
+        <p>整站零构建：<code>python -m http.server 8000</code> 直接跑。</p>
+      </div>
+    </article>
+  </main>
+
+  <button class="fab-top" type="button" data-fab-top aria-label="回到顶部" hidden>↑</button>
+
+  <footer class="site-footer section-shell">
+    <div><strong>寒梦</strong><span>宝剑锋从磨砺出，梅花香自苦寒来</span></div>
+    <p>© <span data-year>2026</span> hmyjy · Build in public.</p>
+    <a href="#" data-back-to-top>回到顶部 ↑</a>
+  </footer>
+
+  <script src="data/posts.js"></script>
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <!-- blog-post.js renders first so site.js can bind reveal / progress to the article DOM -->
+  <script src="assets/blog-post.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

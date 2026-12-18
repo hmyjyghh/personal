@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="寒梦 · 大模型应用开发工程师。公开在做的 GitHub 项目，以及两百篇关于 RAG、Agent、微调、推理部署与 Python 的学习笔记。">
+  <meta name="author" content="寒梦">
+  <meta property="og:title" content="寒梦 — Build in Public">
+  <meta property="og:description" content="在做的 GitHub 项目 + 大模型应用开发学习笔记，公开地放在这里。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-logo.png">
+  <title>寒梦 — Build in Public · 大模型应用开发</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/blog.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const savedTheme = localStorage.getItem('hmblog-theme');
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    } catch (_) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "寒梦",
+    "jobTitle": "大模型应用开发工程师",
+    "email": "mailto:hmyjyghh@gmail.com",
+    "sameAs": [
+      "https://github.com/hmyjyghh",
+      "https://gitee.com/ghh_",
+      "https://www.zhihu.com/people/cool-62-29/columns"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <canvas id="research-field" aria-hidden="true"></canvas>
+  <div class="pointer-glow" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" data-header>
+    <nav class="nav-shell" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="寒梦，首页">
+        <span class="brand-mark">HM</span>
+        <span class="brand-copy"><strong>寒梦</strong><small>Build in Public</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span><span class="sr-only">打开菜单</span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#projects">在研项目</a>
+        <a href="#notes">笔记库</a>
+        <a href="#library">搜索笔记</a>
+        <a href="#writing">长文</a>
+        <a href="#signals">动态</a>
+        <a href="#about">关于我</a>
+        <a class="nav-external" href="https://github.com/hmyjyghh" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换主题">
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8a8.5 8.5 0 1 0 11.3 11.3Z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="status-dot" aria-hidden="true"></span> 大模型应用开发工程师 · 上海</p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="title-line"><span>持续公开</span></span>
+            <span class="title-line title-line--accent"><span>的作品。</span></span>
+          </h1>
+          <p class="hero-role reveal">RAG <span>·</span> Agent 工程 <span>·</span> 微调与推理部署</p>
+          <p class="hero-thesis reveal">动态可以晒结果，标签可以随便贴——<em>一个人现在能做什么</em>，只有公开的作品和思考能证明。所以这里放两样东西：<em>正在做的仓库</em>，和<em>真正用过的笔记</em>。</p>
+          <div class="hero-actions reveal">
+            <a class="button button--primary" href="#projects">看在研项目 <span aria-hidden="true">↓</span></a>
+            <a class="button button--ghost" href="https://github.com/hmyjyghh" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-strip reveal" aria-label="最近在做什么">
+            <span class="hero-strip-label">latest</span>
+            <ul class="hero-strip-list" data-hero-updates>
+              <li>正在把 build-in-public 的技能补齐到 3 个</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="research-orbit reveal" aria-label="技术方向">
+          <div class="orbit-ring orbit-ring--outer" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img src="assets/images/photo.jpg" width="960" height="960" alt="寒梦的头像" fetchpriority="high">
+            <div class="portrait-scan" aria-hidden="true"></div>
+          </div>
+          <a class="orbit-node orbit-node--one" href="#notes" data-category-jump="modelstudy"><span>01</span> RAG<br>全链路</a>
+          <a class="orbit-node orbit-node--two" href="#projects" data-topic-jump="agent"><span>02</span> Agent<br>工程</a>
+          <a class="orbit-node orbit-node--three" href="#notes" data-category-jump="other"><span>03</span> 微调<br>PEFT</a>
+          <a class="orbit-node orbit-node--four" href="#notes" data-category-jump="mcpstudy"><span>04</span> MCP<br>与工具</a>
+          <span class="orbit-coordinate">31.23°N / 121.47°E</span>
+        </aside>
+      </div>
+
+      <div class="impact-strip reveal" role="group" aria-label="仓库与笔记概览">
+        <div class="metric"><strong data-count="196" data-metric="posts">196</strong><span>篇公开笔记</span></div>
+        <div class="metric"><strong data-count="9" data-metric="categories">9</strong><span>个技术主题</span></div>
+        <div class="metric"><strong data-count="6" data-metric="repos">6</strong><span>个在研 / 关注仓库</span></div>
+        <div class="metric"><strong data-count="0" data-suffix="">0</strong><span>构建步骤，纯静态</span></div>
+        <p class="metric-note">笔记从 2021 年 11 月开始写，最近更新 <span data-latest-note>—</span>。全部来自日常工作里真实踩过的坑。</p>
+      </div>
+    </section>
+
+    <section class="projects section-shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading section-heading--split reveal">
+        <div>
+          <p class="eyebrow">01 / Build in public</p>
+          <h2 id="projects-title">最近在做的<em>仓库。</em></h2>
+        </div>
+        <div class="section-intro">
+          <p>选题只有一条标准：不做「看起来很酷」的项目，只做「我今天就要用第二次」的项目。星标与提交时间来自 GitHub API。</p>
+        </div>
+      </div>
+
+      <div class="work-toolbar reveal" role="group" aria-label="筛选在研项目">
+        <div class="filter-list" data-project-filters role="group" aria-label="项目方向">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部 <span data-project-total>6</span></button>
+          <button class="filter-button" type="button" data-filter="agent" aria-pressed="false">Agent / Skill</button>
+          <button class="filter-button" type="button" data-filter="tools" aria-pressed="false">效率工具</button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web / 站点</button>
+        </div>
+        <p class="result-count" aria-live="polite"><span data-result-count>6</span> 个仓库</p>
+      </div>
+
+      <div class="project-grid" data-project-grid>
+        <noscript>
+          <article class="project-card reveal" data-topics="agent tools">
+            <div class="project-body">
+              <h3>build-in-public</h3>
+              <p class="project-summary">公开日常工作中真正用到的 Agent 技能：视频字幕提取、Markdown 转思维导图、网页复制助手。<a href="https://github.com/hmyjyghh/build-in-public" target="_blank" rel="noreferrer">在 GitHub 查看 ↗</a></p>
+            </div>
+          </article>
+        </noscript>
+        <p class="skeleton-line" data-projects-loading>正在读取 GitHub 仓库信息…</p>
+      </div>
+      <p class="empty-state" data-empty-state hidden>这个方向下暂时没有仓库。</p>
+    </section>
+
+    <section class="notes section-shell" id="notes" aria-labelledby="notes-title">
+      <div class="section-heading section-heading--split reveal">
+        <div>
+          <p class="eyebrow">02 / Knowledge base</p>
+          <h2 id="notes-title"><span data-notes-total>196</span> 篇笔记，<em>按主题摊开。</em></h2>
+        </div>
+        <div class="section-intro">
+          <p>从 Transformer 的张量形状，到 RAG 的切块与重排，再到 Python 的切片与魔术方法。想查哪一条，直接搜。</p>
+        </div>
+      </div>
+
+      <div class="theme-grid reveal" data-category-grid></div>
+
+      <div class="library reveal" id="library" data-library>
+        <div class="library-bar">
+          <div class="library-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" id="note-search" placeholder="搜索标题、正文摘要或标签，例如 rerank / LoRA / 切片" autocomplete="off" aria-label="搜索笔记">
+            <kbd>/</kbd>
+          </div>
+          <div class="library-chips" role="group" aria-label="按标签筛选">
+            <button class="chip is-active" type="button" data-tag="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-tag="RAG" aria-pressed="false">RAG</button>
+            <button class="chip" type="button" data-tag="Agent" aria-pressed="false">Agent</button>
+            <button class="chip" type="button" data-tag="LangChain" aria-pressed="false">LangChain</button>
+            <button class="chip" type="button" data-tag="Transformer" aria-pressed="false">Transformer</button>
+            <button class="chip" type="button" data-tag="微调" aria-pressed="false">微调</button>
+            <button class="chip" type="button" data-tag="推理部署" aria-pressed="false">推理部署</button>
+            <button class="chip" type="button" data-tag="提示词" aria-pressed="false">提示词</button>
+            <button class="chip" type="button" data-tag="Python" aria-pressed="false">Python</button>
+            <button class="chip" type="button" data-tag="算法" aria-pressed="false">算法</button>
+            <button class="chip" type="button" data-tag="前端" aria-pressed="false">前端</button>
+          </div>
+          <div class="library-meta">
+            <p class="result-count" aria-live="polite">
+              <span><span data-note-count>0</span> 篇</span>
+              <button class="library-filter" type="button" data-category-filter hidden></button>
+            </p>
+            <div class="library-sort" role="group" aria-label="排序方式">
+              <button class="sort-button is-active" type="button" data-sort="recent">最近更新</button>
+              <button class="sort-button" type="button" data-sort="depth">篇幅最长</button>
+              <button class="sort-button" type="button" data-sort="category">按主题</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-grid" data-note-grid></div>
+        <p class="empty-state" data-note-empty hidden>没有匹配的笔记，换个关键词试试。</p>
+        <div class="library-more">
+          <button class="button button--ghost" type="button" data-load-more>展开更多</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="writing section-shell" id="writing" aria-labelledby="writing-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / Long-form</p>
+        <h2 id="writing-title">值得<em>完整读一遍</em>的几篇。</h2>
+        <p>这些不是零散记录，而是把一个问题的来龙去脉写到底的长文。</p>
+      </div>
+      <div class="writing-list" data-pinned-list></div>
+    </section>
+
+    <section class="signals section-shell" id="signals" aria-labelledby="signals-title">
+      <div class="section-heading section-heading--split reveal">
+        <div>
+          <p class="eyebrow">04 / Signals</p>
+          <h2 id="signals-title">这一年在做<em>什么。</em></h2>
+        </div>
+        <p>仓库提交与笔记更新自动汇总，按时间倒序排列。</p>
+      </div>
+      <div class="news-list" data-signal-list></div>
+    </section>
+
+    <section class="about section-shell" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">05 / About</p>
+          <h2 id="about-title">学到了什么，<em>远远大于</em>学了什么。</h2>
+        </div>
+        <div class="about-copy reveal">
+          <p class="about-lead">大模型应用开发工程师，方向是 RAG、Agent 工程与模型微调落地。</p>
+          <p>我的习惯是把每天真实遇到的问题写下来：训练时炸的显存、RAG 召回不动的文档、Python 里那些「知道但想不起来」的语法。写清楚一次，下次可以直接用自己的。</p>
+          <p>这个站点从 VuePress 迁移到了零构建的纯静态实现——一个 <code>python -m http.server 8000</code> 就能跑起来，仓库里 Markdown 与页面样式分离，加文章不需要碰任何前端代码。</p>
+          <div class="contact-row">
+            <a href="https://github.com/hmyjyghh" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://gitee.com/ghh_" target="_blank" rel="noreferrer">Gitee ↗</a>
+            <a href="https://www.zhihu.com/people/cool-62-29/columns" target="_blank" rel="noreferrer">知乎 ↗</a>
+            <a href="mailto:hmyjyghh@gmail.com">hmyjyghh@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <div><strong>寒梦</strong><span>宝剑锋从磨砺出，梅花香自苦寒来</span></div>
+    <p>© <span data-year>2026</span> hmyjy · Build in public. 纯静态，无构建步骤。</p>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+
+  <script src="data/projects.js"></script>
+  <script src="data/posts.js"></script>
+  <!-- blog.js renders first so site.js can attach reveal / tilt / filter to the generated cards -->
+  <script src="assets/blog.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
