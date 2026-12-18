@@ -908,6 +908,7 @@ body {
 .post-toc nav {
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
@@ -928,6 +929,7 @@ body {
   color: var(--muted);
   font-size: 0.74rem;
   line-height: 1.5;
+  overflow-wrap: break-word;
   transition: color 160ms ease, transform 160ms ease;
 }
 
