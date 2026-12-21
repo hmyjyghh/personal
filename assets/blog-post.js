@@ -358,7 +358,12 @@
           )
           .join("")}
       </div>`;
-    body.after(section);
+    // .post-body 是 .post-layout（grid-template-columns: 240px minmax(0,1fr)）的子项。
+    // 直接 body.after() 会让 section 成为网格第 3 项，被自动放到下一行第一列
+    // （240px 的目录列）里，导致「相关笔记」被压成 240px 宽。
+    // 改为插到整个 .post-layout 之后，让它占满 .post-shell 的容器宽度。
+    const layout = body.closest(".post-layout") || body.parentElement;
+    layout.after(section);
   };
 
   /* ---------------------------------------------------------- 主题与高亮 */
