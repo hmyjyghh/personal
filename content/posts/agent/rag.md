@@ -225,5 +225,12 @@ result = ocr.ocr("scanned.pdf", cls=True)
 [参考文档](https://juejin.cn/post/7671572326106267694)
 
 
+## 临时
+
+现在改表格提取部分。核心思路：利用 table.rows[i].cells 的 bbox 信息重建带合并信息的网格，然后做三件事——rowspan 回填、colspan 回填、多级表头扁平化。
+
+第一步：新增一个网格构建函数 _build_grid，把 pdfplumber 的表格转为「每格 (text, rowspan, colspan)」矩阵。
+
+
 
 
